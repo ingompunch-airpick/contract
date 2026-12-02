@@ -131,6 +131,10 @@
   .std td textarea{width:100%;min-height:66px;border:1px solid #cfd4dc;border-radius:8px;padding:9px 11px;font:inherit;font-size:15px;background:#fffdf2;resize:vertical}
   .std td textarea:focus,.std td select:focus{outline:2px solid var(--blue);border-color:var(--blue);background:#fff}
   .std .choice{display:flex;gap:8px;flex-wrap:wrap}
+  .std .multi{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+  .std .multi label{display:flex;align-items:baseline;gap:8px;font-size:14.5px;cursor:pointer;flex-wrap:wrap}
+  .std .multi input[type=checkbox]{width:18px;height:18px;padding:0;margin:0;flex:none;align-self:center;accent-color:var(--blue)}
+  .std .multi small{color:var(--muted);font-size:13px}
   .std .choice select{width:auto;min-width:46%;flex:0 0 auto}
   .std .choice input{flex:1 1 180px;width:auto}
   .std .lot{display:grid;grid-template-columns:92px 1fr 2.2fr 96px 30px;gap:6px;margin-bottom:6px;align-items:center}
@@ -580,12 +584,12 @@
       {k:'mgrName',l:'담당자 이름',hint:'계약서의 대표자로 채워 둬요. 다르면 고쳐 주세요',req:1},
       {k:'mgrTel',l:'담당자 연락처',hint:'에어픽 연락용 (손님에게 보이지 않아요)',ph:'010-0000-0000',t:'tel',req:1}]},
     {sec:'맡길 때',items:[
-      {k:'handoff',l:'맡기는 방식',opts:['기사에게 직접 인계','단기주차장에 손님이 직접 주차(비대면)','둘 다'],note:'다르게 하는 경우가 있으면 적어 주세요',req:1},
+      {k:'handoff',l:'맡기는 방식',hint:'하는 것을 모두 골라 주세요',multi:[['커브사이드','출국장 앞에서 기사에게 인계'],['드랍오프','단기주차장에 손님이 직접 주차 (비대면)'],['밋앤그릿','정한 장소에서 만나 인계']],note:'터미널·시간대에 따라 다르면 적어 주세요',req:1},
       {k:'meetT1',l:'만나는 장소 · 1터미널',ph:'예) 3층 출국장 6번 출구 앞'},
       {k:'meetT2',l:'만나는 장소 · 2터미널',ph:'예) 3층 출국장 4번 출구 앞'},
       {k:'contactBefore',l:'손님이 연락하는 방법',ph:'예) 공항 도착 20분 전 전화'}]},
     {sec:'찾을 때',items:[
-      {k:'returnWay',l:'찾는 방식',opts:['기사가 직접 반환','단기주차장에서 비대면 반환','둘 다'],note:'실내·야외가 다르면 적어 주세요'},
+      {k:'returnWay',l:'찾는 방식',hint:'하는 것을 모두 골라 주세요',multi:[['커브사이드','입국장 앞에서 기사가 반환'],['드랍오프','단기주차장에서 비대면으로 반환'],['밋앤그릿','정한 장소에서 만나 반환']],note:'실내·야외가 다르면 적어 주세요'},
       {k:'returnPlace',l:'반환 장소와 키 받는 방법',ph:'예) 단기주차장 위치 문자 안내, 키는 차 안'},
       {k:'returnContact',l:'귀국 후 손님이 연락하는 때와 방법',hint:'에어픽 주차 완료 알림톡에 「짐을 찾으시면 업체로 전화 주세요」가 나가요',ph:'예) 짐 찾은 뒤 전화'},
       {k:'dropFee',l:'비대면 반환 시 주차요금',ph:'단기주차장 출차 요금을 누가 내는지'}]},
@@ -653,6 +657,10 @@
           var add=el('button',{type:'button','class':'lot-add'},'+ 주차장 추가');
           add.addEventListener('click',function(){var box=$('stdLots');if(box.children.length<12)box.appendChild(lotRow({type:'outdoor'}))});
           td.appendChild(add);
+        }else if(f.multi){
+          var box=el('div',{'class':'multi'});
+          f.multi.forEach(function(o){var lb=el('label');var cb=el('input',{type:'checkbox',name:'m_'+f.k,value:o[0]});lb.appendChild(cb);lb.appendChild(el('b',null,o[0]));lb.appendChild(el('small',null,o[1]));box.appendChild(lb)});
+          td.appendChild(box);td.appendChild(el('input',{id:'n_'+f.k,placeholder:f.note||'메모',maxlength:'400'}));
         }else if(f.opts){
           var wrap=el('div',{'class':'choice'});var s=el('select',{id:'s_'+f.k});s.appendChild(el('option',{value:''},'선택'));f.opts.forEach(function(o){s.appendChild(el('option',{value:o},o))});
           var n=el('input',{id:'n_'+f.k,placeholder:f.note||'메모',maxlength:'400'});wrap.appendChild(s);wrap.appendChild(n);td.appendChild(wrap);
@@ -670,7 +678,8 @@
     STD.forEach(function(g){g.items.forEach(function(f){
       if(f.lots)return;
       var v,c='';
-      if(f.opts){c=stdVal('s_'+f.k);var n=stdVal('n_'+f.k);v=c?(n?c+' · '+n:c):n;if(f.req&&!c)miss.push(f.l)}
+      if(f.multi){c=Array.prototype.map.call(document.querySelectorAll('input[name="m_'+f.k+'"]:checked'),function(x){return x.value}).join('·');var nm=stdVal('n_'+f.k);v=c?(nm?c+' · '+nm:c):nm;if(f.req&&!c)miss.push(f.l)}
+      else if(f.opts){c=stdVal('s_'+f.k);var n=stdVal('n_'+f.k);v=c?(n?c+' · '+n:c):n;if(f.req&&!c)miss.push(f.l)}
       else{v=stdVal('s_'+f.k);if(f.req&&!v)miss.push(f.l)}
       var it={sec:g.sec,k:f.k,l:f.l,v:v};if(c)it.c=c;items.push(it);
     })});
@@ -682,6 +691,7 @@
     var by={};(items||[]).forEach(function(it){by[it.k]=it});
     STD.forEach(function(g){g.items.forEach(function(f){
       if(f.lots)return;var it=by[f.k];if(!it)return;
+      if(f.multi){var mc=String(it.c||''),picked=mc.split('·');Array.prototype.forEach.call(document.querySelectorAll('input[name="m_'+f.k+'"]'),function(x){x.checked=picked.indexOf(x.value)>=0});var mv=String(it.v||'');var known=f.multi.some(function(o){return picked.indexOf(o[0])>=0});$('n_'+f.k).value=known&&mv.indexOf(mc)===0?mv.slice(mc.length).replace(/^ · /,''):mv;return}
       if(f.opts){var c=it.c||'';$('s_'+f.k).value=f.opts.indexOf(c)>=0?c:'';var v=String(it.v||'');var note=c&&v.indexOf(c)===0?v.slice(c.length).replace(/^ · /,''):(c?'':v);$('n_'+f.k).value=note}
       else $('s_'+f.k).value=it.v||'';
     })});
@@ -694,12 +704,12 @@
     clearTimeout(stdTimer);stdTimer=setTimeout(function(){var r=collectStd();store.set(draftKey(),JSON.stringify({at:Date.now(),items:r.items,lots:r.lots}))},600);
   }
   /** 담당자 칸이 비어 있으면 계약서에 적은 대표자·연락처로 채운다 */
-  function prefillManager(){
+  function prefillManager(force){
     var d=data||{};
     var ceo=d.cCeo||(document.querySelector('[data-in="cCeo"]')||{}).value||'';
     var tel=d.cTel||(document.querySelector('[data-in="cTel"]')||{}).value||'';
-    if($('s_mgrName')&&!$('s_mgrName').value.trim()&&ceo)$('s_mgrName').value=String(ceo).trim();
-    if($('s_mgrTel')&&!$('s_mgrTel').value.trim()&&tel)$('s_mgrTel').value=String(tel).trim();
+    if($('s_mgrName')&&(force||!$('s_mgrName').value.trim()))$('s_mgrName').value=String(ceo).trim();
+    if($('s_mgrTel')&&(force||!$('s_mgrTel').value.trim()))$('s_mgrTel').value=String(tel).trim();
   }
   function loadStd(){
     prefillManager();
@@ -716,7 +726,7 @@
     stdMode=mode;var sec=$('std');sec.hidden=mode==='hidden';if(mode==='hidden')return;
     if(!stdBuilt){buildStd();stdBuilt=true}
     sec.classList.toggle('preview',mode==='preview');$('stdErr').textContent='';$('stdOk').hidden=true;
-    if(mode==='preview'){$('stdState').textContent='업체가 계약에 동의하면 같은 링크에서 바로 이어서 작성해요. (미리보기 · 인쇄용)';var box=$('stdLots');if(box.children.length<2)box.appendChild(lotRow({type:'outdoor'}));return}
+    if(mode==='preview'){prefillManager(true);$('stdState').textContent='업체가 계약에 동의하면 같은 링크에서 바로 이어서 작성해요. (미리보기 · 인쇄용)';var box=$('stdLots');if(box.children.length<2)box.appendChild(lotRow({type:'outdoor'}));return}
     if(mode==='local'){$('stdState').textContent='이 화면은 저장되는 링크가 아니라 기준표를 낼 수 없어요. 담당자에게 받은 계약 링크로 열어 주세요.';$('stdBtn').disabled=true;return}
     $('stdBtn').disabled=false;
     $('stdState').textContent='계약 동의가 끝났어요. 이어서 아래 기준표를 작성해 제출해 주세요.';
