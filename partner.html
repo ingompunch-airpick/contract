@@ -87,6 +87,7 @@
   .sum table td{font-size:14.5px}
   .sum .sum-note{font-size:13px;color:var(--muted);margin:8px 0 0}
   .sum b.warn{color:var(--red)}
+  .pv{display:none}
   @page{size:A4;margin:12mm}
   @media print{
     body{background:#fff;font-size:10pt;line-height:1.5}
@@ -164,6 +165,8 @@
     .std h3{margin:10px 0 4px;font-size:10pt;break-after:avoid}
     .std table th small{font-size:8pt}
     .std td textarea{min-height:34px;padding:3px 6px;font-size:9.5pt}
+    .has-pv{display:none!important}
+    .pv{display:block;white-space:pre-wrap;word-break:break-all;padding:3px 6px;font-size:9.5pt;line-height:1.45;min-height:1.45em}
     .std .lot select,.std .lot input{padding:3px 6px;font-size:9pt}
     .std tr{break-inside:avoid}
   }
@@ -433,6 +436,7 @@
       <ul class="std-how">
         <li>실제로 하고 있는 그대로 적어 주세요. 하지 않는 서비스는 「안 함」이라고 적으면 됩니다.</li>
         <li>터미널(1·2)이나 실내·야외에 따라 다르면 나눠서 적어 주세요.</li>
+        <li>요금·운영 시간·마감·전기차 충전은 업체 앱에서 직접 넣고 바꿔요. 여기서는 받지 않아요.</li>
         <li>사실과 다른 내용이 확인되면 그 내용은 노출하지 않습니다. 바뀐 점이 생기면 이 링크에서 고쳐 다시 내 주세요.</li>
       </ul>
       <p class="std-state" id="stdState"></p>
@@ -599,26 +603,10 @@
       {k:'dropFee',l:'비대면 반환 시 주차요금',ph:'단기주차장 출차 요금을 누가 내는지'}]},
     {sec:'보관',items:[
       {k:'lots',l:'주차장',hint:'여러 곳이면 모두 (예: 실내1·실내2·야외1)',lots:1,req:1},
-      {k:'security',l:'주차장 보안',ph:'CCTV 대수·보관 기간, 관리인 상주, 출입 통제',a:1},
-      {k:'liveCctv',l:'실시간 CCTV 손님 공개',opts:['공개함','안 함'],note:'공개하면 방법(링크·앱)과 볼 수 있는 시간'}]},
-    {sec:'보험',items:[
-      {k:'insProvider',l:'보험사',ph:'예) ○○화재',req:1},
-      {k:'insProduct',l:'보험 상품명',ph:'예) 자동차취급업자종합보험'},
-      {k:'insLimit',l:'보상 한도',ph:'대인 / 대물 / 자차(내 차 파손) 각각 얼마까지'},
+      {k:'security',l:'주차장 보안',ph:'CCTV 대수·보관 기간, 관리인 상주, 출입 통제',a:1}]},
+    {sec:'파손·사고',lead:'보험사·보상 한도는 보험증권(첨부 2)으로 확인해요.',items:[
       {k:'damage',l:'차량 파손 시 처리 절차',ph:'손님이 발견했을 때 어디로 연락하고 어떻게 처리하는지',a:1}]},
-    {sec:'기록',items:[
-      {k:'intakeRecord',l:'입고 때 차량 상태 기록',ph:'사진 몇 장, 블랙박스, 손님에게 보내는지'},
-      {k:'driveRecord',l:'주행 기록 (바디캠·AI 안경 등)',ph:'기사 착용 여부, 녹화 범위(입고·주행·출고), 손님에게 보여 주는 방법',a:1}]},
-    {sec:'운영',items:[
-      {k:'hours',l:'운영 시간',opts:['24시간','시간 지정'],note:'시간 지정이면 예) 05:00~24:00',req:1},
-      {k:'capacity',l:'받을 수 있는 대수와 마감',hint:'업체 앱 「운영」 탭에 그대로 넣으면 손님 화면에 바로 「마감」으로 표시돼요',ph:'하루 최대 입고 대수, 동시 보관 대수(실내·야외), 받지 않는 날·시간대',a:1}]},
-    {sec:'요금',lead:'기본 요금·추가일·야간 할증·2터미널 추가 요금은 업체 앱 「요금」에 넣은 값이 손님 화면에 그대로 나가요. 여기에는 앱에 없는 것만 적어 주세요.',items:[
-      {k:'payTiming',l:'요금 받는 때와 결제 수단',hint:'받으면 업체 앱 「수납」에 바로 기록해 주세요',ph:'맡길 때 / 찾을 때, 카드·계좌이체·현금'},
-      {k:'diffTerminal',l:'출국·귀국 터미널이 다를 때',ph:'추가 요금(한 번만 / 입·출고 각각), 귀국 터미널은 언제 어떻게 알려 주면 되는지',a:1},
-      {k:'longDiscount',l:'장기 할인',ph:'○일 이상 ○원 또는 ○%'},
-      {k:'delay',l:'항공편 지연·결항 때',ph:'추가 요금, 일정 연장 방법'}]},
     {sec:'차량',items:[
-      {k:'ev',l:'전기차',opts:['받음 · 충전 가능','받음 · 충전 안 함','안 받음'],note:'충전 요금 등'},
       {k:'bigCars',l:'수입차·대형차·승합차',ph:'가능 / 불가 / 추가 요금'},
       {k:'noCars',l:'못 받는 차',ph:'예) 수동 변속, 캠핑카'},
       {k:'hipass',l:'하이패스 카드',ph:'빼 두라고 안내함 / 꽂아 둬도 됨, 이동 중 통행료는 누가 내는지'}]},
@@ -757,6 +745,20 @@
       .catch(function(){$('stdErr').textContent='제출하지 못했어요. 잠시 후 다시 눌러 주세요. (작성한 내용은 이 기기에 남아 있어요)'})
       .finally(function(){btn.disabled=false;btn.textContent='기준표 제출'});
   });
+
+  // 인쇄: 입력 칸은 길면 잘리므로, 인쇄 직전에 적은 값을 글자로 옮겨 찍는다(화면에서는 보이지 않음).
+  function printVals(){
+    document.querySelectorAll('.pv').forEach(function(e){e.remove()});
+    document.querySelectorAll('.has-pv').forEach(function(e){e.classList.remove('has-pv')});
+    document.querySelectorAll('input,textarea,select').forEach(function(e){
+      if(e.closest('.maker')||e.type==='checkbox'||e.type==='radio'||e.type==='hidden'||e.offsetParent===null)return;
+      var v=e.tagName==='SELECT'?(e.value?(e.options[e.selectedIndex]||{}).text||'':''):e.value;
+      var d=document.createElement('div');d.className='pv '+String(e.className||'').replace(/\bhas-pv\b/g,'');d.textContent=v||'';
+      e.classList.add('has-pv');e.after(d);
+    });
+  }
+  window.addEventListener('beforeprint',printVals);
+  try{var mq=window.matchMedia('print');(mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(function(m){if(m.matches)printVals()})}catch(e){}
 
   var q=new URLSearchParams(location.search),id=q.get('id'),c=q.get('c');
   if(id&&SCRIPT_URL){
