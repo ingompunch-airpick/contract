@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>에어픽 입점 계약서</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--blue:#2c66c8;--blue-d:#2456ad;--line:#a9a9a9;--muted:#6b7280;--red:#c0392b}
+  *{box-sizing:border-box}
+  body{margin:0;background:#eef0f3;color:#111;font-family:"Noto Sans KR",system-ui,sans-serif;font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 0 60px}
+  .doc{background:#fff;padding:0 22px 40px}
+  header.top{display:flex;align-items:center;gap:12px;padding:22px 0 18px;border-bottom:3px solid var(--blue)}
+  .logo{width:44px;height:44px;flex:none}
+  header.top .co{font-size:13px;color:var(--muted);line-height:1.3}
+  header.top h1{margin:0;font-size:21px;letter-spacing:-.4px;line-height:1.35}
+  .cno{text-align:right;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  .lead{margin:22px 0 4px}
+  h2{font-size:16px;font-weight:700;margin:30px 0 10px;display:flex;align-items:center;gap:8px}
+  h2::before{content:"";width:4px;height:16px;background:var(--blue);border-radius:2px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{border:1px solid var(--line);padding:13px 16px;vertical-align:middle}
+  th{width:28%;font-weight:700;text-align:center;background:#f7f8fa}
+  td input{width:100%;border:1px solid #cfd4dc;border-radius:8px;padding:9px 11px;font:inherit;font-size:15px;background:#fffdf2}
+  td input:focus{outline:2px solid var(--blue);border-color:var(--blue);background:#fff}
+  .hint{font-size:13px;font-weight:500;color:var(--blue)}
+  .terms{border:1px solid #e3e5e8;border-radius:10px;padding:4px 18px 18px;max-height:420px;overflow:auto;background:#fcfcfd}
+  .terms h3{font-size:15px;margin:22px 0 6px}
+  .terms p{margin:5px 0}
+  .terms ol,.terms ul{margin:5px 0;padding-left:22px}
+  .terms .ex{background:#f1f3f6;border-radius:8px;padding:10px 14px;margin:8px 0}
+  .agree{text-align:center;margin-top:40px}
+  .agree .q{font-weight:700;font-size:16px}
+  .agree .date{margin-top:8px}
+  .agree .sign{margin-top:14px}
+  .btn{background:var(--blue);color:#fff;border:0;border-radius:10px;font:inherit;font-weight:700;font-size:16px;padding:14px 36px;cursor:pointer}
+  .btn:hover{background:var(--blue-d)}
+  .btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
+  .btn.sm{font-size:14px;padding:9px 16px}
+  .err{color:var(--red);font-size:14px;margin-top:10px;min-height:1em}
+  .company{margin-top:44px}
+  .company .bigdate{text-align:center;font-weight:800;font-size:20px;margin-bottom:12px}
+  .ceo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px}
+  .seal{width:92px;height:92px}
+  .foot{font-weight:700;font-size:13.5px;margin-top:8px;word-break:keep-all}
+  .banner{background:var(--blue);color:#fff;text-align:center;padding:14px 10px 18px;margin-top:8px}
+  .banner .t1{font-size:32px;font-weight:800;letter-spacing:-.5px}
+  .banner .t2{font-size:28px;font-weight:500;margin-top:2px}
+  .after-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .note{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+  .loading{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;color:#6b7280;z-index:10}
+  .loading[hidden]{display:none}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+  .toast.on{opacity:1}
+  /* 상태별 표시 */
+  .show-done,.done .show-pending{display:none!important}
+  .done .show-done{display:block!important}
+  .done .after-tools.show-done{display:flex!important}
+  .done .terms{max-height:none}
+  /* 작성 모드 */
+  .maker{background:#fff;border-bottom:1px solid #dfe3e8;padding:18px 22px 20px}
+  .maker h2{margin-top:4px}
+  .maker .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .maker label{display:block;font-size:13px;color:var(--muted)}
+  .maker label input{display:block;width:100%;margin-top:3px;border:1px solid #cfd4dc;border-radius:8px;padding:9px 11px;font:inherit;font-size:15px}
+  .maker .full{grid-column:1/-1}
+  .maker .sub{font-size:13px;color:var(--muted);margin:14px 0 6px}
+  .linkbox{display:flex;gap:8px;margin-top:14px}
+  .linkbox input{flex:1;border:1px solid #cfd4dc;border-radius:8px;padding:9px 11px;font:inherit;font-size:13px;background:#f7f8fa}
+  .mk-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .mk-tag{display:inline-block;background:#e8effb;color:var(--blue);font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+  @media (max-width:560px){
+    .doc{padding:0 14px 32px}
+    th,td{padding:10px;font-size:14px} th{width:32%}
+    header.top h1{font-size:18px}
+    .banner .t1{font-size:23px} .banner .t2{font-size:19px}
+    .maker .grid{grid-template-columns:1fr}
+  }
+  .ct th small{display:block;font-weight:500;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .ct td.note{width:24%;font-size:14px;font-weight:700;color:var(--red)}
+  .ct tr.ct-head th{background:#eef3fb;font-size:13.5px;padding:8px 12px}
+  .sum{border:2px solid var(--blue);border-radius:12px;padding:6px 18px 14px;margin:22px 0 6px}
+  .sum h2{margin-top:14px}
+  .sum table th{width:24%;text-align:left;vertical-align:top}
+  .sum table td{font-size:14.5px}
+  .sum .sum-note{font-size:13px;color:var(--muted);margin:8px 0 0}
+  .sum b.warn{color:var(--red)}
+  .pv,.paper-date{display:none}
+  @page{size:A4;margin:12mm}
+  @media print{
+    body{background:#fff;font-size:10pt;line-height:1.5}
+    .maker,.after-tools,p.note,.toast,.btn,.loading{display:none!important}
+    .wrap{max-width:none;padding:0} .doc{padding:0}
+    header.top{padding:6px 0 8px}
+    h2{margin:14px 0 6px;font-size:11pt}
+    th,td{padding:5px 8px;font-size:9.5pt}
+    td input,td select{padding:3px 6px;font-size:9.5pt}
+    .sum{break-after:page;padding:2px 12px 10px}
+    .sum table td{font-size:9.5pt}
+    .terms{max-height:none!important;overflow:visible!important;border:0!important;padding:0!important;background:#fff!important;font-size:10pt}
+    .terms h3{margin:10px 0 2px;font-size:10pt;break-after:avoid}
+    .terms p{margin:2px 0}
+    table.pen th,table.pen td{padding:4px 8px;font-size:9pt}
+    .agree{margin-top:18px;break-inside:avoid}
+    .company{margin-top:18px;break-inside:avoid}
+    .seal{width:70px;height:70px}
+    #app:not(.done) .paper-date{display:block;text-align:center;margin:10px 0}
+    .banner .t1{font-size:20pt}.banner .t2{font-size:15pt}
+  }
+
+  td select{width:100%;border:1px solid #cfd4dc;border-radius:8px;padding:9px 11px;font:inherit;font-size:15px;background:#fffdf2}
+  .ph{background:#fff3c4;padding:0 3px;border-radius:3px}
+  .blank{display:inline-block;width:100%;height:1.3em}
+  .maker-mode .hint,.maker-mode .agree .show-pending{display:none!important}
+  .attach-note{font-size:13.5px;color:#6b7280;margin:8px 0 0}
+  .maker label select{display:block;width:100%;margin-top:3px;border:1px solid #cfd4dc;border-radius:8px;padding:9px 11px;font:inherit;font-size:15px;background:#fff}
+  .terms{max-height:520px}
+  table.pen{margin:8px 0 4px}
+  table.pen th{width:62%;text-align:left;font-weight:500;padding:9px 12px;font-size:14px}
+  table.pen td{padding:9px 12px;font-size:14px}
+  /* 업체 서비스 기준표 (첨부 1) — 동의 후 같은 링크에서 작성 */
+  .std{margin-top:44px;border-top:3px solid var(--blue);padding-top:4px}
+  .std[hidden]{display:none!important}
+  .std-lead{margin:6px 0}
+  .std-how{margin:6px 0 4px;padding-left:20px;font-size:14px;color:#374151}
+  .std-state{font-size:14px;font-weight:700;color:var(--blue);margin:10px 0 0}
+  .std h3{font-size:15px;margin:24px 0 8px}
+  .std table{table-layout:fixed}
+  .std table th{width:32%;text-align:left;font-weight:600;font-size:14px;vertical-align:top}
+  .std table th .req{color:var(--red);margin-left:2px}
+  .std table th small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;line-height:1.5;margin-top:3px}
+  .std td textarea{width:100%;min-height:66px;border:1px solid #cfd4dc;border-radius:8px;padding:9px 11px;font:inherit;font-size:15px;background:#fffdf2;resize:vertical}
+  .std td textarea:focus,.std td select:focus{outline:2px solid var(--blue);border-color:var(--blue);background:#fff}
+  .std .choice{display:flex;gap:8px;flex-wrap:wrap}
+  .std .multi{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+  .std .multi label{display:flex;align-items:baseline;gap:8px;font-size:14.5px;cursor:pointer;flex-wrap:wrap}
+  .std .multi input[type=checkbox]{width:18px;height:18px;padding:0;margin:0;flex:none;align-self:center;accent-color:var(--blue)}
+  .std .multi small{color:var(--muted);font-size:13px}
+  .std .choice select{width:auto;min-width:46%;flex:0 0 auto}
+  .std .choice input{flex:1 1 180px;width:auto}
+  .std .lot{display:grid;grid-template-columns:84px 1fr 2.2fr 92px 66px 30px;gap:6px;margin-bottom:6px;align-items:center}
+  .std .lot select,.std .lot input{width:100%;border:1px solid #cfd4dc;border-radius:8px;padding:9px 8px;font:inherit;font-size:14.5px;background:#fffdf2}
+  .std .lot+.lot{border-top:1px dashed #dfe3e8;padding-top:8px}
+  .std .lot .rm{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:0}
+  .std .lot-add{border:1px dashed #9db6e6;background:#f5f8fe;color:var(--blue);font:inherit;font-weight:700;font-size:14px;border-radius:8px;padding:7px 14px;cursor:pointer}
+  .std-submit{text-align:center;margin-top:26px}
+  .std-ok{color:#047857;font-weight:700;margin:10px 0 0}
+  .std.preview .std-submit{display:none}
+  @media (max-width:560px){
+    .std table,.std tbody,.std tr,.std th,.std td{display:block;width:100%}
+    .std tr{border:1px solid var(--line);border-bottom:0}
+    .std tr:last-child{border-bottom:1px solid var(--line)}
+    .std table th,.std table td{border:0}
+    .std table th{width:100%;padding:9px 12px 2px;background:#fff}
+    .std table td{padding:4px 12px 11px}
+    .std .choice select{width:100%;min-width:0}
+    .std .lot{grid-template-columns:1fr 1fr 30px}
+    .std .lot .la{grid-column:1/-1}
+    .std .lot .lm{grid-column:1/2}
+  }
+  @media print{
+    .std{break-before:page;margin-top:0;border-top-width:2px}
+    .std-submit,.std .lot .rm,.std .lot-add,.std-state{display:none!important}
+    .std h3{margin:10px 0 4px;font-size:10pt;break-after:avoid}
+    .std table th small{font-size:8pt}
+    .std td textarea{min-height:34px;padding:3px 6px;font-size:9.5pt}
+    .has-pv{display:none!important}
+    .pv{display:block;white-space:pre-wrap;word-break:break-all;padding:3px 6px;font-size:9.5pt;line-height:1.45;min-height:1.45em}
+    .std .lot select,.std .lot input{padding:3px 6px;font-size:9pt}
+    .std tr{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ① 작성 모드: 곰컴퍼니가 계약 조건을 넣고 링크를 만든다 -->
+  <section class="maker" id="maker" hidden>
+    <h2>입점 계약서 링크 만들기 <span class="mk-tag">에어픽 전용</span></h2>
+    <div class="grid">
+      <label>공항<input id="m_airport" value="인천국제공항" placeholder="예) 인천국제공항"></label>
+      <label>플랫폼 수수료<input id="m_fee" value="이용요금의 19.5% (부가세 포함)" placeholder="예) 이용요금의 19.5% (부가세 포함)"></label>
+      <label>입점비<input id="m_joinFee" value="3,000,000원"></label>
+      <label>입점비 비고<input id="m_joinFeeNote" value="면제 (한시적)"></label>
+      <label>보증금<input id="m_deposit" value="2,000,000원"></label>
+      <label>보증금 비고<input id="m_depositNote"></label>
+      <label>업체용 앱 사용료<input id="m_appFee" value="월 100,000원"></label>
+      <label>앱 사용료 비고<input id="m_appFeeNote"></label>
+      <label class="full">계약 기간<select id="m_period"></select></label>
+    </div>
+    <div class="sub">입점업체 정보 — 비워 두면 인쇄 시 빈칸(손으로 작성), 링크로 보내면 업체가 입력합니다.</div>
+    <div class="grid">
+      <label>업체명<input id="m_cName"></label>
+      <label>대표자<input id="m_cCeo"></label>
+      <label>연락처<input id="m_cTel"></label>
+      <label>이메일<input id="m_cEmail"></label>
+    </div>
+    <div class="grid" style="margin-top:12px"><label>관리 비밀번호<input id="m_pin" type="password" inputmode="numeric" placeholder="링크 만들 때 필요"></label></div>
+    <div class="mk-actions">
+      <button class="btn sm" id="mkLink" type="button">계약 링크 만들기</button>
+      <button class="btn sm ghost" id="mkPreview" type="button">업체 화면 미리보기</button>
+    </div>
+    <div class="err" id="mkErr"></div>
+    <div class="linkbox" id="linkWrap" hidden>
+      <input id="linkOut" readonly>
+      <button class="btn sm" id="copyLink" type="button">복사</button>
+    </div>
+  </section>
+
+  <!-- ② 계약서 본문 (입점업체가 보는 화면) -->
+  <main class="doc" id="app">
+    <header class="top">
+      <svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect x="1.5" y="1.5" width="41" height="41" rx="4" fill="none" stroke="#c0392b" stroke-width="3"/><text x="22" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#c0392b" font-family="Noto Sans KR">에어</text><text x="22" y="35" text-anchor="middle" font-size="12" font-weight="800" fill="#c0392b" font-family="Noto Sans KR">픽</text></svg>
+      <div><div class="co">에어픽 공항주차 · 에어픽(AIRPICK)</div><h1>에어픽 주차대행 서비스 입점 계약서</h1></div>
+    </header>
+    <div class="cno">계약번호 <span id="cno">-</span></div>
+
+    <section class="sum">
+      <h2>핵심 요약</h2>
+      <table>
+        <tr><th>수수료</th><td><b data-v="fee"></b><br>업체가 직접 받은 예약은 수수료 없음 · 다만 <b>에어픽 결제 링크로 결제받으면</b> 위와 같은 수수료율</td></tr>
+        <tr><th>입점비·이용료</th><td>입점비 <b data-v="joinFee"></b> <b class="warn" data-v="joinFeeNote"></b> (서류·현장 확인, 사진 촬영, 에어픽 업체 상세 페이지 만들기, 앱 사용법 교육 포함) · 보증금 <b data-v="deposit"></b> <b class="warn" data-v="depositNote"></b><br>업체용 앱 <b data-v="appFee"></b> <b class="warn" data-v="appFeeNote"></b> (상세 페이지 관리 포함) · 업체 전용 홈페이지는 만들지 않음<br>보증금은 계약이 끝나면 정산 후 30일 안에 돌려드림 (미납 수수료·위약금 등은 빼고)</td></tr>
+        <tr><th>정산</th><td><b>매월 10일</b>: 지난달 출고 완료분(출고일 기준)의 온라인 결제 금액에서 수수료를 뺀 금액을 지급대행(토스페이먼츠)으로 지급, 결제 수수료는 에어픽 부담<br>업체가 낼 돈(월 이용료 등)은 5일까지 입금 · 안 낸 금액은 10일 지급액에서 빼고 지급</td></tr>
+        <tr><th>손님 환불 규정</th><td>맡기는 시각 24시간 전까지 전액 · 그 뒤 1시간 전까지 50% · 1시간 전부터(노쇼 포함) 취소·환불 없음 · 예약 후 30분 안에 취소하면 전액(맡기는 시각 1시간 전부터는 제외)<br>귀국 지연 연장이나 결제 후 변경으로 늘어난 금액은 업체가 현장에서 직접 받음(수수료 없음) · 결제 후 변경으로 줄어든 금액은 위 환불 규정대로 에어픽이 환불 · 일찍 찾아가도 남은 기간 환불 없음</td></tr>
+        <tr><th>꼭 지킬 것</th><td>업체용 앱 설치·사용(미설치 시 입점 불가) · 게시한 요금 그대로 · 예약한 실내/야외 그대로 보관 · 입고 사진(주차장에 세운 차·차 키)·주차 위치·현장 수납·출고완료 앱 기록 · 확정 예약 일방 취소 금지 · 블랙박스 임의로 끄지 않기 · 보험·CCTV 유지</td></tr>
+        <tr><th>노출 순서</th><td>매달 지난 한 달 기록으로 다시 정함: <b>손님이 다시 에어픽으로 예약한 실적(가장 크게 반영)</b>, 업체용 앱 총 거래액(에어픽 + 직접 예약), 후기, 업체가 직접 취소한 예약(손님 취소는 제외), 입고·출고 앱 기록</td></tr>
+        <tr><th>에어픽 안심케어</th><td>실내 예약 차를 야외에 두거나 등록 안 된 곳에 보관하면 손님에게 이용요금 전액 환불, 비용은 업체 부담</td></tr>
+        <tr><th>손님 이의</th><td>출고 후 7일이 지나 처음 들어온 손님 이의는 업체 책임으로 보지 않음 (고의·중대한 과실·사고를 숨긴 경우는 제외)</td></tr>
+        <tr><th>위반하면</th><td>손님 차 사적 운행·노상·갓길 보관·예약 가로채기처럼 고의·안전 위반만 위약금과 해지, 그 밖에는 경고부터 · 에어픽 손님에게 <b>에어픽보다 큰 혜택</b>을 내건 직접 예약 권유는 금지 · 자세한 기준은 약관 제19조</td></tr>
+        <tr><th>확인·점검</th><td>입점 때 서류와 현장 방문으로 사업자·주차장·보험·CCTV 확인, 이후 6개월마다 재방문하고 알리지 않고도 점검. 거짓 서류는 입점 취소·재입점 불가</td></tr>
+        <tr><th>계약 기간</th><td><span data-v="period"></span><br>종료·해지 시 업체용 앱과 에어픽 상세 페이지 중단 · 업체가 준 사진·문구는 요청하면 돌려드림</td></tr>
+      </table>
+      <p class="sum-note">수수료율은 부가세 포함, 그 밖의 금액(입점비·월 이용료 등)은 부가세 별도입니다(보증금 제외). 이해를 돕기 위한 요약입니다. 요약과 약관이 다르면 아래 약관이 우선합니다.</p>
+    </section>
+
+    <p class="lead">공항주차 예약 플랫폼 "에어픽"을 운영하는 에어픽 공항주차(이하 "갑")와 아래 입점업체(이하 "을")는 을이 에어픽에 입점하여 주차대행 서비스를 제공하는 것에 관하여 다음과 같이 계약을 체결한다.</p>
+
+    <h2>운영사 정보</h2>
+    <table>
+      <tr><th>상호</th><td>에어픽 공항주차</td></tr>
+      <tr><th>대표자</th><td>김인원</td></tr>
+      <tr><th>사업자번호</th><td>776-32-01655</td></tr>
+      <tr><th>주소</th><td>인천광역시 영종구 자연대로 29, 20층 2017호(중산동, 더스텔라)</td></tr>
+      <tr><th>연락처</th><td>0507-1328-5746 · ingompunch@gmail.com</td></tr>
+    </table>
+
+    <h2>입점업체 정보 <span class="hint show-pending">· 직접 입력해 주세요</span></h2>
+    <table>
+      <tr><th>업체명</th><td data-c="cName"></td></tr>
+      <tr><th>대표자</th><td data-c="cCeo"></td></tr>
+      <tr><th>연락처</th><td data-c="cTel"></td></tr>
+      <tr><th>이메일</th><td data-c="cEmail"></td></tr>
+    </table>
+
+    <h2>첨부 서류 <span class="hint show-pending">· 1번은 계약 링크에서 작성, 2~5번은 담당자에게 보내 주세요</span></h2>
+    <table>
+      <tr><th>첨부 1</th><td>업체 서비스 기준표 (주차장 주소·형태·수용 대수, CCTV 현황 포함 — 동의한 뒤 계약 링크에서 작성, 나중에 써도 됨)</td></tr>
+      <tr><th>첨부 2</th><td>보험증권 사본</td></tr>
+      <tr><th>첨부 3</th><td>사업자등록증 사본</td></tr>
+      <tr><th>첨부 4</th><td>정산 계좌 통장 사본 (사업자 또는 대표자 명의)</td></tr>
+      <tr><th>첨부 5</th><td>주차장·CCTV 사진 5장 이상 (주차장 입구, 전경, 차를 세운 모습, CCTV 화면, 차를 맡기는 장소 — 다른 차 번호판은 안 보이게)</td></tr>
+    </table>
+    <p class="attach-note">첨부 서류는 이 계약의 일부이며, 내용이 바뀌면 제14조에 따라 바뀐 서류를 다시 제출합니다. 갑은 첨부 서류와 현장 방문으로 사업자·주차장·보험·CCTV를 확인한 뒤 입점을 승인합니다.</p>
+
+    <h2>계약 사항</h2>
+    <table class="ct">
+      <tr class="ct-head"><th>항목</th><th>내용</th><th>비고</th></tr>
+      <tr><th>공항</th><td colspan="2" data-v="airport"></td></tr>
+      <tr><th>플랫폼 수수료</th><td colspan="2" data-v="fee"></td></tr>
+      <tr><th>현장 결제 수수료</th><td colspan="2">현장에서 결제하는 예약은 건당 5,000원 (부가세 별도) · 위 수수료율은 온라인 결제 예약에 적용</td></tr>
+      <tr><th>입점비<br><small>서류·현장 확인, 사진 촬영, 상세 페이지 만들기, 앱 사용법 교육 포함</small></th><td data-v="joinFee"></td><td class="note" data-v="joinFeeNote"></td></tr>
+      <tr><th>보증금</th><td data-v="deposit"></td><td class="note" data-v="depositNote"></td></tr>
+      <tr><th>업체용 앱 사용료</th><td data-v="appFee"></td><td class="note" data-v="appFeeNote"></td></tr>
+      <tr><th>에어픽 상세 페이지</th><td colspan="2">업체용 앱 사용료에 포함 (업체 전용 홈페이지·도메인은 제공하지 않음)</td></tr>
+      <tr><th>정산</th><td colspan="2">매월 10일(휴일이면 다음 영업일): 지난달 1일~말일 출고 완료분(출고일 기준)의 온라인 결제 이용요금에서 수수료를 뺀 금액 등을 지급 (결제 수수료는 갑 부담) · 을이 낼 금액(월 이용료 등)은 5일까지 지급, 내지 않은 금액은 10일 지급액에서 뺌</td></tr>
+      <tr><th>업체 직접 예약</th><td colspan="2">을이 직접 받은 예약(전화·현장 등): 수수료 없음 · 갑의 결제 링크로 결제받은 금액은 온라인 결제 예약과 같은 수수료율</td></tr>
+      <tr><th>계약 기간</th><td colspan="2" data-v="period"></td></tr>
+    </table>
+    <p class="attach-note"><b>수수료율은 부가세 포함, 그 밖의 금액은 부가세 별도입니다.</b> (보증금은 부가세 대상이 아닙니다)</p>
+
+    <h2>계약 약관</h2>
+    <div class="terms">
+      <h3>제1조 (목적)</h3>
+      <p>이 계약은 을이 갑이 운영하는 공항주차 예약 플랫폼 "에어픽"(이하 "플랫폼")에 입점하여 주차대행 서비스를 제공할 때 양 당사자의 권리와 의무를 정한다.</p>
+
+      <h3>제2조 (정의)</h3>
+      <p>① "이용자"는 플랫폼으로 을의 서비스를 예약한 고객, "예약"은 플랫폼에서 접수된 건으로 플랫폼에서 결제한 예약("온라인 결제 예약")과 현장에서 결제하는 예약("현장 결제 예약")을 모두 포함한다. 을이 직접 받은 예약(전화·현장 등으로 을에게 접수된 건, 이하 "직접 예약")은 수수료(제17조)에서는 예약으로 보지 않는다. 다만 직접 예약의 대금을 갑이 제공한 결제 링크로 받은 경우("결제 링크 예약")에는 제17조 제1항에 따른다.</p>
+      <p>② "이용요금"은 플랫폼에 게시된 을의 요금(할증 포함)으로 계산한 금액으로, 갑이 제공한 할인·쿠폰·포인트를 빼기 전 금액이다.</p>
+      <p>③ "첨부 서류"(업체 서비스 기준표, 보험증권·사업자등록증·정산 계좌 통장 사본, 주차장·CCTV 사진)와 "등록 정보"(첨부 서류, 요금, 주차장 형태(실내·야외), 인계 방식, 연락처 등 플랫폼에 게시되는 정보)는 이 계약의 일부이다. "업체용 앱"은 갑이 을에게 제공하는 예약 관리 프로그램이다.</p>
+
+      <h3>제3조 (계약의 성립)</h3>
+      <p>이 계약은 을이 이 전자문서(또는 서면)에 동의한 때 성립하며, 갑은 동의 기록을 보관하고 을이 요청하면 사본을 준다.</p>
+
+      <h3>제4조 (갑의 의무)</h3>
+      <p>① 갑은 을의 등록 정보를 정확하게 게시하고, 예약이 접수되면 지체 없이 업체용 앱과 알림으로 을에게 예약 정보를 전달한다.</p>
+      <p>② 갑은 이용자에게 갑이 통신판매중개자이며 거래 당사자가 아님을 알리고, 이용자의 일반 문의를 1차로 응대한다.</p>
+      <p>③ 갑은 업체 노출 순서를 매월 지난 한 달의 기록으로 다시 정한다. 기준은 을을 이용한 이용자가 다시 플랫폼으로 예약한 실적(에어픽 재이용), 업체용 앱에 등록된 총 거래액(에어픽 예약과 직접 예약 합계), 후기, 을이 직접 취소한 예약(이용자의 취소는 제외), 입고와 출고 기록(입고 사진·주차 위치·출고 처리, 외관·출고 사진 등) 등 갑이 정한 기준이며, 이 중 에어픽 재이용을 가장 크게 반영한다. 갑은 주요 기준을 공개하고, 대가를 받고 노출하는 경우 광고임을 표시한다.</p>
+
+      <h3>제5조 (입점 확인과 정기 점검)</h3>
+      <p>① 갑은 서류와 현장 방문으로 을의 사업자·주차장·보험·CCTV를 확인한 뒤 입점을 승인하고, 입점 후 6개월마다 현장을 다시 확인한다.</p>
+      <p>② 갑은 정기 점검 외에도 미리 알리지 않고 주차장을 점검해 실제 보관 위치를 등록 정보·입고 사진과 대조할 수 있고, CCTV·보험증권·입고 사진 등 자료를 요청할 수 있다. 을은 정당한 사유 없이 점검이나 자료 요청을 거부할 수 없다.</p>
+      <p>③ 서류나 확인 내용이 거짓으로 드러나면 갑은 즉시 해지할 수 있고 을은 다시 입점할 수 없다.</p>
+      <p>④ 을은 갑이 이용자 신뢰를 위해 시범 운영하는 기록 장치(입고 알림, 주차장 실시간 화면, 직원 착용 녹화 장비 등)에 협조한다. 설치·비용·촬영 범위와 직원 동의 등 세부 사항은 따로 서면으로 정한다.</p>
+
+      <h3>제6조 (을의 기본 의무)</h3>
+      <p>① 을은 법령과 영업에 필요한 신고·허가를 지키고, 확정된 예약의 인수·인도 시각과 장소를 지킨다. 플랫폼에 등록한 연락처는 이용자 안내(주차 완료 알림 등)에 쓰이므로 운영 시간 동안 연락을 받을 수 있게 유지한다.</p>
+      <p>② 을은 업체용 앱을 설치해 사용해야 하며, 업체용 앱을 쓰지 않으면 입점할 수 없다. 을은 차량을 인수하면 업체용 앱에 입고 사진(주차장에 세운 차량 사진과 차량 키 사진, 각 1장 이상)과 주차 위치를 등록하고 진행 상태를 그때그때 바꾼다. 외관·계기판·출고 사진 등 그 밖의 기록은 의무가 아니며 제4조 제3항의 노출 순서에 반영한다. 현장에서 요금을 받으면 받은 수단(카드·계좌이체·현금)을 업체용 앱에 기록하고, 차량을 돌려주면 바로 출고완료를 누른다(정산·후기 요청·포인트 적립이 이 기록으로 처리된다). 을은 직접 받은 예약도 업체용 앱에 등록한다.</p>
+      <p>③ 을은 운전 직원의 면허를 관리하고 직원의 행위에 책임지며, 차량 키를 잠금 보관함에 보관한다.</p>
+      <p>④ 귀국 편명 없이 접수된 예약은 을이 차량을 인수할 때까지 이용자에게 귀국 편명을 확인한다.</p>
+
+      <h3>제7조 (요금 — 게시한 그대로)</h3>
+      <p>① 을은 게시 요금(할증 포함) 외의 금액을 요구하지 않는다.</p>
+      <p>② 이용자의 귀국이 늦어져 보관 기간이 늘어나면 게시된 추가일 요금(할증 포함)을 적용하고 그 차액은 을이 현장에서 직접 받고 갑은 이에 수수료를 받지 않으며, 일찍 찾아가더라도 남은 기간은 환불하지 않는다.</p>
+      <p>③ 그 밖의 추가 서비스(세차·주유 등)는 미리 요금을 알리고 동의를 받은 경우에만 제공한다. 요금을 바꾸면 제14조 제2항에 따라 새로 접수되는 예약부터 적용하고, 이미 접수된 예약에는 접수 당시 요금을 적용한다.</p>
+      <p>④ 온라인 결제 예약을 이용자의 요청으로 바꿔(일정·실내/야외 등) 금액이 달라지면, 늘어난 금액은 을이 현장에서 직접 받고 갑은 그 차액에 수수료를 받지 않는다. 줄어든 금액은 그만큼 취소한 것으로 보아 제10조 제2항의 환불 규정에 따라 갑이 이용자에게 환불하고, 정산과 수수료는 환불 후 금액으로 계산한다. 맡긴 뒤 일찍 찾아가는 경우는 제2항에 따른다.</p>
+
+      <h3>제8조 (차량 보관 의무)</h3>
+      <p>① 을은 차량을 첨부 서류의 주차장에 예약한 형태(실내·야외)대로 보관하며 보관 장소를 임의로 바꾸지 않는다.</p>
+      <p>② 을은 등록되지 않은 장소(다른 주차장·노상·갓길 등) 보관, 인수·인도·이동 외 운행(사적 운행 등), 동의 없는 제3자 인도·재위탁, 차량 안 물품의 사용·반출을 해서는 아니 되며, 요청이 있으면 보관 위치 확인 자료(CCTV·사진)를 지체 없이 제출한다.</p>
+      <p>③ 을은 이용자 차량의 블랙박스를 임의로 끄거나 기록을 지우지 않는다. 다만 이용자가 요청하면 그에 따른다.</p>
+
+      <h3>제9조 (에어픽 안심케어 — 게시한 그대로 보관)</h3>
+      <p>① 을은 갑이 이용자에게 "게시한 것과 다르게 보관되면 전액 환불"(에어픽 안심케어)을 안내하는 데 동의한다.</p>
+      <p>② 을이 실내 예약 차량을 야외에 보관하는 등 예약보다 낮은 형태로 보관하거나 미등록 장소에 보관한 사실이 확인되면 이용요금 전액을 환불하고 그 비용은 을이 부담한다. 온라인 결제 예약은 갑이 환불하고 정산금에서 빼며, 현장 결제 예약은 을이 직접 환불한다(을이 지체하면 갑이 먼저 환불하고 청구할 수 있다). 이 환불은 차량 손해 배상(제18조)과 별개이다.</p>
+
+      <h3>제10조 (예약 이행과 취소)</h3>
+      <p>① 을은 확정된 예약을 일방적으로 취소할 수 없으며, 받을 수 없는 날은 미리 업체용 앱으로 예약을 막는다. 을의 사유로 예약을 이행하지 못하면 즉시 이용자와 갑에게 알리고 전액 환불과 이용자의 추가 실비(대체 주차비·교통비 등)를 부담한다. 이 경우 갑은 이용자의 동의를 받아 예약을 다른 입점업체로 옮길 수 있고, 옮긴 업체의 요금이 더 비싸면 그 차액은 을이 부담하며(갑이 을의 정산금에서 뺄 수 있다), 더 싸면 그 차액은 이용자에게 돌려준다.</p>
+      <p>② 이용자 취소·환불은 게시된 환불 규정(계약일 현재: 맡기는 시각 24시간 전까지 전액, 그 뒤 1시간 전까지 50%, 1시간 전부터(이용자가 나타나지 않은 경우 포함) 없음. 예약을 접수한 뒤 30분 안에 취소하면 전액이며, 맡기는 시각 1시간 전부터는 그러하지 아니하다)에 따르고, 환불하지 않은 금액은 이용요금으로 보아 정산한다. 갑은 규정을 바꾸기 전에 을에게 알린다.</p>
+
+      <h3>제11조 (CCTV 운영)</h3>
+      <p>을은 주차장 전 구역과 키 보관함에 CCTV를 설치해 24시간 녹화하고 30일 이상(분쟁 시 종료까지) 보관하며, 사고·분쟁 확인 요청이 있으면 법령이 허용하는 범위에서 지체 없이 제공한다. 고장·녹화 중단을 알게 되면 즉시 고치고 제14조에 따라 알린다.</p>
+
+      <h3>제12조 (보험)</h3>
+      <p>① 을은 차량 보관·운행 중 사고를 보상하는 영업배상책임보험(또는 이에 준하는 보험)을 유지하고 갱신·변경 때마다 증권 사본을 제출한다. 보험이 없는 기간에는 영업할 수 없으며 갑은 보험이 복구될 때까지 노출과 예약 접수를 중지할 수 있다(갱신을 놓친 경우는 위약금 없이 복구 후 다시 노출한다).</p>
+      <p>② 을은 보험이 보상하는 운전자(연령·지정 운전자 등) 범위 안의 직원만 이용자 차량을 운전하게 하며, 범위 밖 직원의 운전으로 보상받지 못한 손해는 을이 전액 배상한다. 갑이 요청하면 을은 운전 직원 명단과 보험 적용 범위를 제출한다.</p>
+
+      <h3>제13조 (정보 게시와 후기)</h3>
+      <p>① 을은 사업자등록증·보험증권 사본(개인정보는 가림), 주차장 사진, 요금, 운영 정보의 게시에 동의하고 그 내용이 사실임을 보증한다. 사실과 다르면 갑은 수정하거나 노출을 중지할 수 있다.</p>
+      <p>② 을은 후기를 직접·타인을 통해 작성하거나, 대가를 주고 부탁하거나, 정당한 사유 없이 삭제를 요구해서는 아니 된다. 갑은 을이 요청한다는 이유만으로 후기를 숨기거나 삭제하지 않으며, 이용약관에 정한 기준(개인정보 노출, 욕설, 사실과 다른 내용 등)에 해당할 때만 가리거나 삭제한다.</p>
+      <p>③ 을은 제출한 정보·사진·문구를 갑이 상세 페이지, 안내 글, 광고, 검색엔진과 인공지능 서비스가 읽는 안내 자료에 쓰는 데 동의한다. 갑은 뜻이 달라지지 않는 범위에서 문장을 다듬을 수 있고, 사실과 다르다고 을이 알리면 바로 고친다.</p>
+
+      <h3>제14조 (변경 사항 고지 의무)</h3>
+      <p>① 을은 주차장(위치·형태·수용 대수), CCTV(현황·고장), 보험(보험사·보상 내용·기간), 사업자 정보·연락처·정산 계좌, 업체 서비스 기준표 내용이 바뀌면 3일 전까지(미리 알 수 없으면 즉시) 서면(이메일·메신저 포함)으로 알리고 서류를 다시 낸다(기준표는 계약 링크에서 고쳐 다시 제출한다). 보험 해지·만료·실효는 24시간 안에 알리며, 알리지 않아 생긴 손해는 을이 부담한다.</p>
+      <p>② 요금·영업시간·휴업(예약 막기)은 을이 업체용 앱에서 직접 바꾸면 갑에게 알린 것으로 보며, 바뀐 내용은 그때부터 새로 접수되는 예약에 적용한다. 이미 접수된 예약에는 접수 당시 요금을 적용한다.</p>
+
+      <h3>제15조 (사고 안내와 민원 응대)</h3>
+      <p>① 차량 인수부터 인도까지 사고(접촉·파손·도난·침수·화재 등), 과태료 부과 사유, 고장·키 분실이 생기거나 이용자가 차 안 물품 분실을 알려 오면 을은 즉시 이용자에게 사실대로 알리고, 사진·CCTV·경위 기록을 보존한다. 이용자가 갑에게 문의·민원을 넣었거나 갑이 요청하면 을은 그 기록과 보험 처리 결과를 지체 없이 갑에게 제출한다.</p>
+      <p>② 보관·운행 중 부과된 과태료·범칙금은 을이 부담하며, 을은 전달받은 이용자 민원에 24시간 안에 응대한다.</p>
+
+      <h3>제16조 (직거래·우회 거래 금지)</h3>
+      <p>① 을은 플랫폼으로 예약한 이용자에게 에어픽에서 받는 것보다 큰 할인·적립·추가 서비스 등 혜택을 내세워 플랫폼 밖 예약·결제를 권해서는 아니 된다(현장 안내, 차량 안 안내물·명함, 문자·전화 포함. 예: 「다음에 전화로 예약하면 에어픽보다 더 싸게 해 주겠다」). 에어픽보다 큰 혜택 없이 연락처를 안내하는 것은 유도로 보지 않는다. 플랫폼으로 알게 된 연락처로 광고 연락(문자·쿠폰 등)을 하려면 법령에 따라 이용자에게 따로 동의를 받아야 한다.</p>
+      <p>② 플랫폼 예약 취소 후 같은 이용자의 같은 일정 예약을 직접 받거나, 취소를 유도한 뒤 직접 받는 행위(이하 "예약 가로채기")는 갑의 영업을 방해하는 행위로 본다. 이용자가 요청해도 을은 플랫폼 예약을 안내해야 한다.</p>
+      <p>③ 예약 가로채기가 1회라도 확인되면 갑은 즉시 해지(입점 취소)하고 을은 다시 입점할 수 없다. 그 밖의 직거래·우회 거래 유도(제1항)는 제19조에 따른다. 갑은 제19조의 위약금을 넘는 손해가 있으면 그 손해의 배상도 청구할 수 있고, 을이 이용자를 속여 플랫폼 예약을 취소하게 하는 등 위계로 갑의 영업을 방해하면 업무방해로 고소하는 등 법적 조치를 할 수 있다.</p>
+      <p>④ 이용자가 이후 다른 일정으로 스스로 을에게 연락해 예약하는 것은 위반이 아니다. 다만 을이 제1항을 어기고 유도한 경우는 그러하지 아니하다.</p>
+      <p>⑤ 갑은 이용자에게 예약 취소 후 직접 결제 유도나 등록되지 않은 추가요금 요구를 갑에게 알리도록 안내한다. 신고가 들어오면 을은 확인에 필요한 자료를 제출하고 조사에 협조한다.</p>
+
+      <h3>제17조 (수수료, 입점비, 보증금 및 정산)</h3>
+      <p>① 온라인 결제 예약의 수수료는 이용요금에 "계약 사항"의 수수료율을 곱한 금액(부가세 포함)이고, 현장 결제 예약의 수수료는 1건당 5,000원(부가세 별도)이다. 갑이 제공한 할인·쿠폰·포인트는 갑이 부담하며 을의 몫은 줄지 않는다. 직접 예약에는 수수료를 받지 않는다. 다만 결제 링크 예약에는 결제 링크로 결제된 금액에 온라인 결제 예약과 같은 수수료율을 적용하고, 결제 수수료는 갑이 부담하며, 제3항에 따라 정산한다.</p>
+      <p>② 온라인 결제 예약: 을은 이용자에게 따로 대금을 받지 않는다(제7조 제2항·제4항에 따라 현장에서 받는 차액 제외). 갑은 출고 완료된 예약의 이용요금에서 수수료(부가세 포함)를 뺀 금액을 제3항에 따라 을에게 지급하며, 결제(PG) 수수료는 갑이 부담한다.</p>
+      <p>③ 갑은 매월 10일(휴일이면 다음 영업일)에 지난달 1일부터 말일까지 출고 완료된 예약(출고일 기준)에 대해 제2항의 금액과, 현장 결제 예약에서 이용자가 갑이 제공한 할인·쿠폰·포인트를 쓴 금액을 지급대행(토스페이먼츠)으로 을의 정산 계좌에 지급한다. 을은 지난달 현장 결제 예약의 수수료와 "계약 사항"에 정한 월 이용료(업체용 앱)를 매월 5일(휴일이면 다음 영업일)까지 갑에게 지급하며, 5일까지 내지 않은 금액은 갑이 그달 10일 지급액에서 빼고 지급한다. 을은 정산 내역에 이의가 있으면 지급일부터 7일 안에 알리고, 확인된 차액은 다음 정산에서 맞춘다.</p>
+      <p>④ 취소·환불분은 다음 정산에서 공제하고 분쟁 중인 예약은 지급을 보류할 수 있다. 갑은 수수료 등에 세금계산서를 발행하고, 을이 내지 않은 수수료·위약금·손해배상금을 정산금에서 뺄 수 있다.</p>
+      <p>⑤ 입점비: 을은 "계약 사항"에 정한 입점비를 계약일부터 7일 안에 지급한다. 입점비는 서류 검수·현장 확인·사진 촬영·정보 등록, 플랫폼 안 을의 소개 페이지(이하 "상세 페이지") 제작, 업체용 앱 사용법 교육의 대가이며, 상세 페이지·업체용 앱의 디자인·소스에 대한 권리를 사는 대가가 아니다(제22조 제3항). 입점이 승인되지 않으면 전액 돌려주고, 승인 후에는 이 작업이 이미 끝났으므로 누가 계약을 끝내든 돌려주지 않는다(갑이 계약을 위반해 해지되는 경우 제외).</p>
+      <p>⑥ 보증금: 을은 "계약 사항"에 정한 보증금을 계약일부터 7일 안에 맡긴다. 갑은 을이 내지 않은 수수료·위약금·손해배상금·환불 부담금(제9조)을 보증금에서 뺄 수 있고, 을은 통지 후 14일 안에 다시 채운다. 계약이 끝나면 정산 후 30일 안에 남은 금액을 돌려준다.</p>
+      <p>⑦ 수수료율·입점비·보증금·월 이용료 등 금액은 업체별로 "계약 사항"에 정하며, 수수료율은 부가세 포함이고, 그 밖의 금액(보증금 제외)은 부가세 별도이다. 비고에 "면제"로 적은 항목은 적용하지 않으며, 비고 내용도 이 계약의 일부이다.</p>
+
+      <h3>제18조 (손해배상)</h3>
+      <p>① 차량 인수부터 인도까지 생긴 이용자의 손해는 을이 배상한다. 갑은 중개자로서 을의 서비스 과정에서 생긴 손해에 책임지지 않으며(갑의 고의·과실 제외), 갑이 먼저 배상한 경우 을에게 청구할 수 있다.</p>
+      <p>② 이용자가 차량을 돌려받은 날(출고일)부터 7일이 지나 처음 제기한 이의(차량 파손·물품 등)는 갑이 을의 책임으로 보지 않으며, 그 이의를 근거로 을에게 배상·환불을 요구하거나 제19조의 제재를 하지 않는다. 다만 을의 고의·중대한 과실이나 사고를 숨긴 사실이 확인되면 그러하지 아니하다.</p>
+
+      <h3>제19조 (신뢰 훼손에 대한 제재와 위약금)</h3>
+      <p>① 아래 위반은 에어픽 전체의 신뢰를 훼손하므로, 을은 위반 1건마다 아래 표에 정한 제재를 받고, 금액이 정해진 위반은 그 금액을 위약금으로 갑에게 지급한다. 이 위약금은 손해배상액의 예정이며, 실제 손해가 이보다 크면 갑은 그 초과 손해를 증명해 추가로 청구할 수 있다.</p>
+      <table class="pen">
+        <tr><th>이용자 차량 사적 운행</th><td>300만원 + 즉시 해지</td></tr>
+        <tr><th>보험이 없는 것을 알고도 영업 (갱신을 놓친 경우는 복구 때까지 노출 중지, 위약금 없음)</th><td>100만원 + 즉시 해지</td></tr>
+        <tr><th>보험 적용 범위 밖 직원의 차량 운전 (제12조)</th><td>처음: 서면 경고 · 두 번째: 30일 노출 중지 · 세 번째: 즉시 해지</td></tr>
+        <tr><th>노상·갓길에 차량 보관</th><td>100만원 + 즉시 해지 (제9조 전액 환불과 별도)</td></tr>
+        <tr><th>등록 안 된 다른 주차장에 차량 보관</th><td>처음: 서면 경고 · 두 번째: 30일 노출 중지 · 세 번째: 즉시 해지 (어느 경우든 제9조 전액 환불은 그대로)</td></tr>
+        <tr><th>예약 가로채기 (에어픽 예약 취소 후 같은 일정을 직접 예약·대금 수령)</th><td>100만원 + 즉시 해지(재입점 불가)</td></tr>
+        <tr><th>에어픽보다 큰 할인·혜택을 내건 직접 예약 권유 (「전화로 하면 에어픽보다 싸게」 등)</th><td>처음: 서면 경고 · 두 번째: 30일 노출 중지 · 세 번째: 즉시 해지</td></tr>
+        <tr><th>사고를 이용자에게 숨기거나 거짓으로 설명</th><td>100만원 + 즉시 해지</td></tr>
+        <tr><th>주차장 변경, 보험 해지·만료 미고지 (제14조)</th><td>처음: 서면 경고 · 그 뒤로는 고칠 때까지 노출 중지 (위약금 없음)</td></tr>
+      </table>
+      <p>② 갑은 위반을 확인하면 노출·예약 접수를 중지할 수 있고, "즉시 해지" 위반은 제22조와 관계없이 즉시 해지할 수 있다.</p>
+      <p>③ 위약금은 제4항의 절차를 거쳐 확정된 뒤 갑이 을의 보증금과 을에게 지급할 정산금에서 뺄 수 있으며, 예약 가로채기·이용자 차량 사적 운행·노상·갓길 보관처럼 즉시 해지되는 위반도 같다. 빼고도 모자라면 을은 갑의 통지 후 14일 안에 나머지를 지급하며, 계약이 해지되더라도 이 의무는 남는다.</p>
+      <p>④ 갑은 제1항의 위반으로 보기 전에 그 근거(사진·CCTV·위치 기록·이용자 진술 등)를 을에게 서면(메신저 포함)으로 알리고, 을이 7일 안에 소명할 기회를 준다. 다만 이용자 차량의 안전과 관련된 위반(사적 운행, 노상·갓길 보관, 보험 없는 영업)은 먼저 노출과 예약 접수를 멈추고 소명을 듣는다.</p>
+      <p>⑤ 경고·노출 중지의 횟수는 같은 종류의 위반을 1년 안에서 세며, 1년 동안 같은 위반이 없으면 그 기록은 지운다.</p>
+
+      <h3>제20조 (개인정보 보호)</h3>
+      <p>을은 이용자 개인정보를 예약 이행·연락과 해당 이용자의 문의 응대에만 쓰고, 거래 기록은 법정 보존 기간(계약·결제 기록 5년, 불만·분쟁 기록 3년) 동안 보관한 뒤 파기한다. 이용자에게 따로 동의를 받지 않고 광고 연락이나 제3자 제공에 쓰지 않으며 안전하게 관리하고, 유출 시 즉시 갑과 이용자에게 알리고 법령에 따른 책임을 진다.</p>
+
+      <h3>제21조 (계약 기간)</h3>
+      <p>계약 기간은 "계약 사항"에 정한 날까지이며, 만료 1개월 전까지 종료 의사를 서면(전자문서 포함)으로 밝히지 않으면 같은 조건으로 다음 해 12월 31일까지 연장되고 이후에도 같다.</p>
+
+      <h3>제22조 (계약 해지)</h3>
+      <p>① 계약을 위반하면 상대방은 7일 이상의 기간을 정해 시정을 요구하고, 시정되지 않으면 해지할 수 있다.</p>
+      <p>② 을에게 차량 사적 운행, 노상·갓길 보관, 등록되지 않은 다른 주차장 보관 3회 이상, 보험이 없는 것을 알고도 한 영업, 보험 범위 밖 직원 운전 3회 이상, 예약 가로채기(제16조 제2항) 1회 또는 그 밖의 직거래 유도 3회 이상, 사고 은폐(이용자에게 숨기거나 거짓으로 설명), 서류·등록 정보 허위 제출(재입점 불가), 영업정지·폐업이 있으면 갑은 즉시 해지할 수 있다. 해지 전에 확정된 예약과 정산은 이 계약에 따른다.</p>
+      <p>③ 갑은 을의 전용 홈페이지나 도메인을 제공하지 않는다. 상세 페이지와 업체용 앱은 갑의 템플릿으로 만든 것으로, 그 디자인·소스·기능에 대한 권리는 갑에게 있고 을에게 이전·복제·제공하지 않는다. 계약이 종료되거나 해지되면 갑은 업체용 앱 사용을 중단하고 상세 페이지를 내린다. 이용자가 쓴 후기와 이미 접수된 예약 기록은 이용약관과 법령에 따라 보관할 수 있다.</p>
+      <p>④ 을이 이미 낸 입점비·월 이용료는 그 기간 동안의 이용 대가이므로, 을은 이를 이유로 상세 페이지·앱의 이전이나 비용 반환을 청구할 수 없다(제17조 제5항 단서의 경우 제외). 다만 을이 직접 제공한 사진·문구는 을에게 권리가 있으며 을이 요청하면 돌려준다.</p>
+      <p>⑤ 갑과 을은 위반이 없더라도 1개월 전에 서면(전자문서 포함)으로 알리고 계약을 끝낼 수 있다. 이 경우 누가 끝내든 이미 낸 입점비(입점 때 끝난 작업의 대가, 제17조 제5항)와 월 이용료는 돌려주지 않는다. 보증금은 제17조 제6항에 따라 돌려주고, 끝나는 날까지 확정된 예약은 이 계약에 따라 이행한다.</p>
+
+      <h3>제23조 (분쟁 해결 및 기타)</h3>
+      <p>① 분쟁은 협의로 해결하고, 협의가 되지 않으면 갑의 본점 소재지 관할 법원을 제1심 법원으로 한다. 정하지 않은 사항은 법령과 상관례에 따르며, 계약 변경은 서면(전자문서 포함) 합의로만 한다.</p>
+      <p>② 천재지변, 전쟁·폭동, 감염병, 정부·공항 당국의 조치, 대규모 정전·통신망 장애처럼 당사자가 통제할 수 없는 사유로 의무를 이행하지 못하면, 그 사유가 이어지는 동안 그 범위에서 책임을 지지 않는다. 사유가 생기면 상대방에게 바로 알린다. 다만 그 사유에 고의·과실이 있거나 손해를 줄일 수 있었는데 하지 않은 경우는 그러하지 아니하며, 이행하지 못한 서비스의 대금은 이용자에게 돌려준다.</p>
+      <p>③ 을은 갑의 서면 동의 없이 이 계약상 지위나 권리·의무(정산금 채권 포함)를 다른 사람에게 넘기거나 담보로 제공할 수 없다. 을이 영업을 넘기면 넘겨받는 사람은 새로 입점 절차(서류·현장 확인)를 거친다. 갑이 플랫폼 사업을 넘기는 경우에는 을에게 알리고 이 계약을 함께 넘길 수 있다.</p>
+
+    </div>
+
+
+    <div class="agree">
+      <div class="q">위 사항을 모두 확인하였으며, 등록 정보가 사실과 같음을 확인하고 동의합니다.</div>
+      <div class="date show-done" id="agreeDate"></div>
+      <div class="paper-date">계약일 : 20&emsp;&emsp;년&emsp;&emsp;월&emsp;&emsp;일</div>
+      <div class="sign">성명 : <span id="signName">　　　　</span> (인)</div>
+      <div class="show-pending">
+        <button class="btn" id="okBtn" type="button" style="margin-top:18px">동의하기</button>
+        <div class="err" id="err"></div>
+      </div>
+    </div>
+
+    <div class="company">
+      <div class="bigdate show-done" id="bigDate"></div>
+      <div class="ceo">대표 김인원 <img class="seal" alt="대표 직인" src="data:image/png;base64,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"></div>
+      <div class="foot">에어픽 공항주차 / 사업자등록번호 : 776-32-01655 / 주소 : 인천광역시 영종구 자연대로 29, 20층 2017호(중산동, 더스텔라) / TEL : 0507-1328-5746</div>
+      <div class="banner show-done"><div class="t1">에어픽 입점 계약서</div><div class="t2" id="bannerDate"></div></div>
+    </div>
+
+    <div class="after-tools show-done">
+      <button class="btn sm" id="copyDone" type="button">동의 내용 복사</button>
+      <button class="btn sm ghost" id="printBtn" type="button" hidden>PDF로 저장</button>
+    </div>
+    <p class="note show-done">보험증권·사업자등록증·통장 사본 등 서류는 담당자 카카오톡 또는 이메일로 보내 주세요. 아래 업체 서비스 기준표(첨부 1)는 지금 안 써도 돼요. 이 링크를 다시 열어 나중에 써도 됩니다.</p>
+    <section class="std" id="std" hidden>
+      <h2>첨부 1 · 업체 서비스 기준표</h2>
+      <p class="std-lead">손님과 AI가 상황에 맞는 업체를 고를 수 있도록, 업체마다 서비스가 어떻게 다른지 같은 기준으로 정리합니다. 순위를 매기는 표가 아니며, 적어 주신 내용은 에어픽 업체 소개 페이지·비교표·AI 안내에 쓰입니다.</p>
+      <ul class="std-how">
+        <li><b>지금 안 써도 돼요.</b> 계약 동의는 이미 끝났고, 기준표는 이 링크를 다시 열어 나중에 써도 됩니다.</li>
+        <li>실제로 하고 있는 그대로 적어 주세요. 하지 않는 서비스는 「안 함」이라고 적으면 됩니다.</li>
+        <li>터미널(1·2)이나 실내·야외에 따라 다르면 나눠서 적어 주세요.</li>
+        <li>요금·운영 시간·마감·차 높이·주차장 사진·전기차 충전은 업체 앱에서 직접 넣고 바꿔요. 여기서는 받지 않아요.</li>
+        <li>사실과 다른 내용이 확인되면 그 내용은 노출하지 않습니다. 바뀐 점이 생기면 이 링크에서 고쳐 다시 내 주세요.</li>
+      </ul>
+      <p class="std-state" id="stdState"></p>
+      <div id="stdForm"></div>
+      <div class="std-submit">
+        <button class="btn" id="stdBtn" type="button">기준표 제출</button>
+        <div class="err" id="stdErr"></div>
+        <p class="std-ok" id="stdOk" hidden></p>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<div class="loading" id="loading" hidden>계약서를 불러오는 중…</div>
+
+<script>
+(function(){
+  // ── 설정 ─────────────────────────────────────────
+  var SCRIPT_URL='https://script.google.com/macros/s/AKfycbxLXB43pKJLlV7cQ033Lh9-DQomUPT3h5y9dMRDcM9_ixgFRc2wrH72QF_g5o7wOlAp/exec';
+  var BASE_URL='https://ingompunch-airpick.github.io/contract/partner-2027.html';
+  var KIND='입점';
+  // ────────────────────────────────────────────────
+  var MAKER=['airport','fee','joinFee','joinFeeNote','deposit','depositNote','appFee','appFeeNote','period','cName','cCeo','cTel','cEmail'];
+  var CLIENT={
+    cName:{l:'업체명',ph:'업체명 (상호)'},
+    cCeo:{l:'대표자',ph:'대표자 성명'},
+    cTel:{l:'연락처',ph:'010-0000-0000',t:'tel'},
+    cEmail:{l:'이메일',ph:'정산서·세금계산서 받을 메일',t:'email'}
+  };
+  var $=function(id){return document.getElementById(id)};
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+  function enc(o){var b=new TextEncoder().encode(JSON.stringify(o)),s='';b.forEach(function(x){s+=String.fromCharCode(x)});return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+  function dec(t){try{t=t.replace(/-/g,'+').replace(/_/g,'/');var s=atob(t),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return JSON.parse(new TextDecoder().decode(b))}catch(e){return null}}
+  function hash(o){var s=JSON.stringify(o),h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0}return 'GP-'+(h>>>0).toString(36).toUpperCase().padStart(7,'0')}
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
+  function copy(text){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('복사했습니다')},function(){fallback(text)})}else fallback(text);
+  }
+  function fallback(text){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('복사했습니다')}catch(e){toast('복사가 안 되면 길게 눌러 복사하세요')}ta.remove()}
+  function api(method,payload,query){
+    var opt=method==='POST'?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}:{};
+    return fetch(SCRIPT_URL+(query||''),opt).then(function(r){return r.json()});
+  }
+
+  var data=null,contractId=null;
+  function render(d,cno,mode){
+    data=d||{};
+    $('app').classList.toggle('maker-mode',mode==='maker');
+    document.querySelectorAll('[data-v]').forEach(function(td){td.textContent=data[td.dataset.v]||''});
+    document.querySelectorAll('[data-c]').forEach(function(td){
+      var k=td.dataset.c,f=CLIENT[k],el;td.innerHTML='';
+      if(data[k]||mode==='maker'){if(data[k])td.textContent=data[k];else td.innerHTML='<span class="blank"></span>';return}
+      if(f.opts){el=document.createElement('select');el.innerHTML='<option value="">선택</option>'+f.opts.map(function(o){return '<option>'+o+'</option>'}).join('')}
+      else{el=document.createElement('input');el.placeholder=f.ph;if(f.t)el.type=f.t;if(f.num)el.inputMode='numeric'}
+      el.dataset.in=k;el.value=data[k]||'';td.appendChild(el);
+    });
+    var ceo=document.querySelector('[data-in="cCeo"]');
+    function syncName(){$('signName').textContent=(ceo?ceo.value.trim():data.cCeo)||'　　　　'}
+    if(ceo)ceo.addEventListener('input',syncName);syncName();
+    $('cno').textContent=cno||hash(data);
+    $('app').classList.remove('done');$('err').textContent='';
+    stdShow(mode==='maker'?'preview':'hidden');
+  }
+
+  function showDone(d){
+    data=d;
+    document.querySelectorAll('[data-c]').forEach(function(td){td.textContent=d[td.dataset.c]||''});
+    $('signName').textContent=d.cCeo||'';
+    var m=(d.agreedAt||'').match(/(\d{4})-(\d{2})-(\d{2})/),dt=m?{y:+m[1],mo:+m[2],d:+m[3]}:null;
+    if(!dt){var n=new Date();dt={y:n.getFullYear(),mo:n.getMonth()+1,d:n.getDate()}}
+    $('agreeDate').textContent=dt.y+'년 '+dt.mo+'월 '+dt.d+'일';
+    $('bigDate').textContent=dt.mo+'月'+dt.d+'日'+dt.y+'年';
+    $('bannerDate').textContent=dt.y+'년 '+dt.mo+'월 '+dt.d+'일 동의완료';
+    $('app').classList.add('done');
+    stdShow(contractId?'edit':'local');
+  }
+
+  $('okBtn').addEventListener('click',function(){
+    var miss=[],client={};
+    Object.keys(CLIENT).forEach(function(k){var el=document.querySelector('[data-in="'+k+'"]'),v=el?el.value.trim():(data[k]||'');client[k]=v;if(!v)miss.push(CLIENT[k].l)});
+    if(miss.length){$('err').textContent='입력해 주세요: '+miss.join(', ');return}
+    var p=function(n){return String(n).padStart(2,'0')},n=new Date();
+    var local=Object.assign({},data,client,{agreedAt:n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate())+' '+p(n.getHours())+':'+p(n.getMinutes())});
+    if(contractId&&SCRIPT_URL){
+      var btn=$('okBtn');btn.disabled=true;btn.textContent='저장 중…';$('err').textContent='';
+      api('POST',{action:'agree',id:contractId,client:client,ua:navigator.userAgent}).then(function(r){
+        if(!r.ok)throw new Error(r.error);
+        showDone(r.data);document.querySelector('.banner').scrollIntoView({behavior:'smooth',block:'center'});
+      }).catch(function(){
+        btn.disabled=false;btn.textContent='동의하기';$('err').textContent='저장에 실패했습니다. 잠시 후 다시 눌러 주세요.';
+      });
+    }else{
+      showDone(local);document.querySelector('.banner').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  });
+
+  $('copyDone').addEventListener('click',function(){
+    var lines=['[에어픽 입점 계약 동의 완료]','계약번호: '+$('cno').textContent];
+    Object.keys(CLIENT).forEach(function(k){lines.push(CLIENT[k].l+': '+(data[k]||'-'))});
+    lines.push('공항: '+(data.airport||'-'),'계약 기간: '+(data.period||'-'),'플랫폼 수수료: '+(data.fee||'-'),'입점비: '+(data.joinFee||'-')+(data.joinFeeNote?' ('+data.joinFeeNote+')':''),'보증금: '+(data.deposit||'-')+(data.depositNote?' ('+data.depositNote+')':''),'업체용 앱 사용료: '+(data.appFee||'-')+(data.appFeeNote?' ('+data.appFeeNote+')':''),'동의 일시: '+(data.agreedAt||''),'위 계약 약관을 모두 확인하였으며 동의합니다.');
+    copy(lines.join('\n'));
+  });
+
+  var topLevel=false;try{topLevel=window.self===window.top}catch(e){}
+  if(topLevel){$('printBtn').hidden=false;$('printBtn').addEventListener('click',function(){try{window.print()}catch(e){}})}
+
+  function makerData(){var o={};MAKER.forEach(function(k){var v=$('m_'+k).value.trim();if(v)o[k]=v});o.hostingCount='0';o.form='2027-01';return o}
+  function baseUrl(){
+    var here=/^https?:$/.test(location.protocol)&&location.origin!=='null'&&!/claude\.ai|claudeusercontent/.test(location.host);
+    return here?location.origin+location.pathname:BASE_URL;
+  }
+  // 계약 기간 선택지: 올해 말 / 내년 말 (10월 이후 체결이면 내년 말이 기본)
+  (function(){var n=new Date(),y=n.getFullYear(),sel=$('m_period');
+    [y,y+1].forEach(function(yy){var o=document.createElement('option');o.textContent=yy+'년 12월 31일까지';sel.appendChild(o)});
+    sel.selectedIndex=n.getMonth()>=9?1:0;sel.addEventListener('change',function(){render(makerData(),null,'maker')});})();
+  $('m_pin').value=store.get('gc_pin')||'';
+  $('mkLink').addEventListener('click',function(){
+    var d=makerData();$('mkErr').textContent='';
+    if(!d.airport||!d.fee){$('mkErr').textContent='공항과 플랫폼 수수료를 입력해 주세요.';return}
+    if(!SCRIPT_URL){$('linkOut').value=baseUrl()+'?c='+enc(d);$('linkWrap').hidden=false;render(d,null,'maker');return}
+    var pin=$('m_pin').value.trim();if(!pin){$('mkErr').textContent='관리 비밀번호를 입력해 주세요.';return}
+    var btn=$('mkLink');btn.disabled=true;btn.textContent='만드는 중…';
+    api('POST',{action:'create',kind:KIND,pin:pin,data:d}).then(function(r){
+      if(!r.ok){$('mkErr').textContent=r.error==='pin'?'관리 비밀번호가 틀렸습니다.':'링크를 만들지 못했습니다.';return}
+      store.set('gc_pin',pin);
+      $('linkOut').value=baseUrl()+'?id='+r.id;$('linkWrap').hidden=false;render(d,r.id,'maker');
+    }).catch(function(){$('mkErr').textContent='연결에 실패했습니다. 잠시 후 다시 시도해 주세요.'})
+    .finally(function(){btn.disabled=false;btn.textContent='계약 링크 만들기'});
+  });
+  $('copyLink').addEventListener('click',function(){copy($('linkOut').value)});
+  $('mkPreview').addEventListener('click',function(){render(makerData(),null,'link');$('app').scrollIntoView({behavior:'smooth'})});
+  document.querySelectorAll('.maker input').forEach(function(el){if(el.id!=='m_pin')el.addEventListener('input',function(){render(makerData(),null,'maker')})});
+
+  // ── 업체 서비스 기준표 (첨부 1) ─────────────────────
+  // 문항은 여기 STD가 정본. 바꾸면 그다음 여는 링크부터 바로 반영된다(서버는 키 모양·길이만 검사).
+  // 제출하면 에어픽 서버가 계약 동의를 확인하고 본사 앱 「입점 신청 → 계약·기준표」로 보낸다.
+  var STD_URL='https://asia-northeast3-airpick-reservation.cloudfunctions.net/submitPartnerStandard';
+  var STD=[
+    {sec:'기본 정보',items:[
+      {k:'mgrName',l:'담당자 이름',hint:'계약서의 대표자로 채워 둬요. 다르면 고쳐 주세요',req:1},
+      {k:'mgrTel',l:'담당자 연락처',hint:'에어픽 연락용 (손님에게 보이지 않아요)',ph:'010-0000-0000',t:'tel',req:1}]},
+    {sec:'맡길 때',items:[
+      {k:'handoff',l:'맡기는 방식',hint:'하는 것을 모두 골라 주세요',multi:[['커브사이드','출국장 앞에서 기사에게 인계'],['드랍오프','단기주차장에서 비대면으로 인계'],['밋앤그릿','정한 장소에서 만나 인계']],note:'터미널·시간대에 따라 다르면 적어 주세요',req:1},
+      {k:'meetT1',l:'만나는 장소 · 1터미널',ph:'예) 3층 출국장 6번 출구 앞'},
+      {k:'meetT2',l:'만나는 장소 · 2터미널',ph:'예) 3층 출국장 4번 출구 앞'},
+      {k:'contactBefore',l:'손님이 연락하는 방법',ph:'예) 공항 도착 20분 전 전화'},
+      {k:'phoneHours',l:'전화를 받을 수 있는 시간',hint:'이 시간에는 꼭 받아 주세요. 전화가 안 되면 손님이 불안해해요',ph:'예) 24시간 / 05:00~23:00',req:1}]},
+    {sec:'찾을 때',items:[
+      {k:'returnWay',l:'찾는 방식',hint:'하는 것을 모두 골라 주세요',multi:[['커브사이드','입국장 앞에서 기사가 반환'],['드랍오프','단기주차장에서 비대면으로 반환'],['밋앤그릿','정한 장소에서 만나 반환']],note:'실내·야외가 다르면 적어 주세요'},
+      {k:'returnPlace',l:'차를 돌려주는 장소',hint:'손님에게 보여요. 키를 두는 곳은 적지 마세요',ph:'예) 1터미널 단기주차장, 위치는 문자로 안내'},
+      {k:'returnContact',l:'귀국 후 손님이 연락하는 때와 방법',hint:'에어픽 주차 완료 알림톡에 「짐을 찾으시면 업체로 전화 주세요」가 나가요',ph:'예) 짐 찾은 뒤 전화'},
+      {k:'dropFee',l:'비대면 반환 시 주차요금',ph:'단기주차장 출차 요금을 누가 내는지'}]},
+    {sec:'보관',items:[
+      {k:'lots',l:'주차장',hint:'여러 곳이면 모두 적어 주세요. 주소와 세울 수 있는 대수를 꼭 넣어 주세요',lots:1,req:1},
+      {k:'security',l:'주차장 보안',ph:'CCTV 대수·보관 기간, 관리인 상주, 출입 통제',a:1}]},
+    {sec:'파손·사고',lead:'보험사·보상 한도는 보험증권(첨부 2)으로 확인해요.',items:[
+      {k:'damage',l:'차량 파손 시 처리 절차',ph:'손님이 발견했을 때 어디로 연락하고 어떻게 처리하는지',a:1}]},
+    {sec:'차량',items:[
+      {k:'bigCars',l:'수입차·대형차·승합차',ph:'가능 / 불가 / 추가 요금'},
+      {k:'noCars',l:'못 받는 차',ph:'예) 수동 변속, 캠핑카'},
+      {k:'hipass',l:'하이패스 카드',ph:'빼 두라고 안내함 / 꽂아 둬도 됨, 이동 중 통행료는 누가 내는지'}]},
+    {sec:'부가 서비스',items:[
+      {k:'extras',l:'추가로 해 주는 것',ph:'예) 세차, 간단 점검, 외투 보관 (유료면 금액)'}]},
+    {sec:'우리 업체만의 강점',lead:'업체 소개 페이지의 「이런 분께 맞아요」를 만듭니다. 「최고」, 「가장 안전」 같은 말보다 사실로 적어 주세요. 예) 「2터미널에서 차로 7분 거리 실내 주차장」',items:[
+      {k:'fit',l:'어떤 손님에게 특히 잘 맞나요? (최대 3가지)',a:1},
+      {k:'diff',l:'다른 업체와 다른 점은 무엇인가요?',a:1},
+      {k:'care',l:'차를 맡은 동안 우리만 해 주는 관리',ph:'예) 출고 전 핸들·손잡이 닦기, 야외 보관 차에 출고 전 물 뿌려 주기',a:1},
+      {k:'praise',l:'손님들이 후기에서 자주 칭찬하는 점',a:1},
+      {k:'caution',l:'손님이 예약 전에 꼭 알아야 할 주의사항',a:1}]},
+    {sec:'자주 묻는 질문',lead:'손님이 전화로 자주 묻는 것을 적어 주시면 상세 페이지에 질문과 답으로 올려요. ChatGPT 같은 AI도 이 내용을 읽어요.',items:[
+      {k:'faq1',l:'질문과 답 1',ph:'예) 새벽 4시 비행기도 되나요? → 네, 24시간 운영해요.',a:1},
+      {k:'faq2',l:'질문과 답 2',a:1},
+      {k:'faq3',l:'질문과 답 3',a:1}]}
+  ];
+  var stdBuilt=false,stdMode='hidden',stdTimer=null;
+  function el(tag,attrs,text){var e=document.createElement(tag);if(attrs)Object.keys(attrs).forEach(function(k){if(attrs[k]!=null)e.setAttribute(k,attrs[k])});if(text!=null)e.textContent=text;return e}
+  function stdVal(id){var e=$(id);return e?String(e.value||'').trim():''}
+  function lotRow(l){
+    l=l||{};var row=el('div',{'class':'lot'});
+    var t=el('select',{'class':'lt','aria-label':'실내·야외'});['indoor','outdoor'].forEach(function(v){var o=el('option',{value:v},v==='indoor'?'실내':'야외');t.appendChild(o)});t.value=l.type==='outdoor'?'outdoor':'indoor';
+    var n=el('input',{'class':'ln',placeholder:'이름 (선택)',maxlength:'30'});n.value=l.name||'';
+    var a=el('input',{'class':'la',placeholder:'주차장 주소',maxlength:'200'});a.value=l.address||'';
+    var m=el('input',{'class':'lm',placeholder:'공항까지 몇 분',maxlength:'20',inputmode:'numeric'});m.value=l.minutes||'';
+    var cp=el('input',{'class':'lc',placeholder:'몇 대',maxlength:'5',inputmode:'numeric'});cp.value=l.capacity||'';
+    var rm=el('button',{'class':'rm',type:'button','aria-label':'이 주차장 빼기'},'×');
+    rm.addEventListener('click',function(){var box=$('stdLots');if(box.children.length>1){row.remove();stdDirty()}});
+    [t,n,a,m,cp,rm].forEach(function(x){row.appendChild(x)});return row;
+  }
+  function readLots(){var out=[];var box=$('stdLots');if(!box)return out;Array.prototype.forEach.call(box.children,function(r){var l={type:r.querySelector('.lt').value,name:r.querySelector('.ln').value.trim(),address:r.querySelector('.la').value.trim(),minutes:r.querySelector('.lm').value.trim(),capacity:r.querySelector('.lc').value.replace(/[^0-9]/g,'')};if(l.address||l.name)out.push(l)});return out}
+  function setLots(lots){var box=$('stdLots');box.innerHTML='';(lots&&lots.length?lots:[{}]).forEach(function(l){box.appendChild(lotRow(l))})}
+  function buildStd(){
+    var form=$('stdForm');form.innerHTML='';
+    STD.forEach(function(g){
+      form.appendChild(el('h3',null,g.sec));
+      if(g.lead)form.appendChild(el('p',{'class':'std-how'},g.lead));
+      var tb=el('table');
+      g.items.forEach(function(f){
+        var tr=el('tr'),th=el('th'),td=el('td');
+        th.appendChild(document.createTextNode(f.l));if(f.req)th.appendChild(el('span',{'class':'req'},'*'));
+        if(f.hint)th.appendChild(el('small',null,f.hint));
+        if(f.lots){
+          td.appendChild(el('div',{id:'stdLots'}));
+          var add=el('button',{type:'button','class':'lot-add'},'+ 주차장 추가');
+          add.addEventListener('click',function(){var box=$('stdLots');if(box.children.length<12)box.appendChild(lotRow({type:'outdoor'}))});
+          td.appendChild(add);
+        }else if(f.multi){
+          var box=el('div',{'class':'multi'});
+          f.multi.forEach(function(o){var lb=el('label');var cb=el('input',{type:'checkbox',name:'m_'+f.k,value:o[0]});lb.appendChild(cb);lb.appendChild(el('b',null,o[0]));lb.appendChild(el('small',null,o[1]));box.appendChild(lb)});
+          td.appendChild(box);td.appendChild(el('input',{id:'n_'+f.k,placeholder:f.note||'메모',maxlength:'400'}));
+        }else if(f.opts){
+          var wrap=el('div',{'class':'choice'});var s=el('select',{id:'s_'+f.k});s.appendChild(el('option',{value:''},'선택'));f.opts.forEach(function(o){s.appendChild(el('option',{value:o},o))});
+          var n=el('input',{id:'n_'+f.k,placeholder:f.note||'메모',maxlength:'400'});wrap.appendChild(s);wrap.appendChild(n);td.appendChild(wrap);
+        }else if(f.a){td.appendChild(el('textarea',{id:'s_'+f.k,placeholder:f.ph||'',maxlength:'1500',rows:'2'}))}
+        else{var i=el('input',{id:'s_'+f.k,placeholder:f.ph||'',maxlength:'400'});if(f.t)i.type=f.t;td.appendChild(i)}
+        tr.appendChild(th);tr.appendChild(td);tb.appendChild(tr);
+      });
+      form.appendChild(tb);
+    });
+    setLots(null);
+    form.addEventListener('input',stdDirty);form.addEventListener('change',stdDirty);
+  }
+  function collectStd(){
+    var items=[],miss=[];
+    STD.forEach(function(g){g.items.forEach(function(f){
+      if(f.lots)return;
+      var v,c='';
+      if(f.multi){c=Array.prototype.map.call(document.querySelectorAll('input[name="m_'+f.k+'"]:checked'),function(x){return x.value}).join('·');var nm=stdVal('n_'+f.k);v=c?(nm?c+' · '+nm:c):nm;if(f.req&&!c)miss.push(f.l)}
+      else if(f.opts){c=stdVal('s_'+f.k);var n=stdVal('n_'+f.k);v=c?(n?c+' · '+n:c):n;if(f.req&&!c)miss.push(f.l)}
+      else{v=stdVal('s_'+f.k);if(f.req&&!v)miss.push(f.l)}
+      var it={sec:g.sec,k:f.k,l:f.l,v:v};if(c)it.c=c;items.push(it);
+    })});
+    var lots=readLots();if(!lots.some(function(l){return l.address}))miss.push('주차장 주소');else if(lots.some(function(l){return l.address&&!l.capacity}))miss.push('주차장 대수');
+    return {items:items,lots:lots,miss:miss};
+  }
+  function fillStd(items,lots){
+    setTimeout(prefillManager,0);
+    var by={};(items||[]).forEach(function(it){by[it.k]=it});
+    STD.forEach(function(g){g.items.forEach(function(f){
+      if(f.lots)return;var it=by[f.k];if(!it)return;
+      if(f.multi){var mc=String(it.c||''),picked=mc.split('·');Array.prototype.forEach.call(document.querySelectorAll('input[name="m_'+f.k+'"]'),function(x){x.checked=picked.indexOf(x.value)>=0});var mv=String(it.v||'');var known=f.multi.some(function(o){return picked.indexOf(o[0])>=0});$('n_'+f.k).value=known&&mv.indexOf(mc)===0?mv.slice(mc.length).replace(/^ · /,''):mv;return}
+      if(f.opts){var c=it.c||'';$('s_'+f.k).value=f.opts.indexOf(c)>=0?c:'';var v=String(it.v||'');var note=c&&v.indexOf(c)===0?v.slice(c.length).replace(/^ · /,''):(c?'':v);$('n_'+f.k).value=note}
+      else $('s_'+f.k).value=it.v||'';
+    })});
+    setLots(lots);
+  }
+  function fmtTime(ms){var d=new Date(ms),p=function(n){return String(n).padStart(2,'0')};return (d.getMonth()+1)+'.'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+  function draftKey(){return 'std_'+contractId}
+  function stdDirty(){
+    if(stdMode!=='edit')return;$('stdOk').hidden=true;
+    clearTimeout(stdTimer);stdTimer=setTimeout(function(){var r=collectStd();store.set(draftKey(),JSON.stringify({at:Date.now(),items:r.items,lots:r.lots}))},600);
+  }
+  /** 담당자 칸이 비어 있으면 계약서에 적은 대표자·연락처로 채운다 */
+  function prefillManager(force){
+    var d=data||{};
+    var ceo=d.cCeo||(document.querySelector('[data-in="cCeo"]')||{}).value||'';
+    var tel=d.cTel||(document.querySelector('[data-in="cTel"]')||{}).value||'';
+    if($('s_mgrName')&&(force||!$('s_mgrName').value.trim()))$('s_mgrName').value=String(ceo).trim();
+    if($('s_mgrTel')&&(force||!$('s_mgrTel').value.trim()))$('s_mgrTel').value=String(tel).trim();
+  }
+  function loadStd(){
+    prefillManager();
+    var draft=null;try{draft=JSON.parse(store.get(draftKey())||'null')}catch(e){}
+    if(draft&&draft.items){fillStd(draft.items,draft.lots)}
+    fetch(STD_URL+'?id='+encodeURIComponent(contractId)).then(function(r){return r.json()}).then(function(r){
+      if(!r||!r.ok||!r.items)return;
+      if(draft&&draft.at>(r.updatedAtMs||0)){$('stdState').textContent='작성 중이던 내용을 불러왔어요. 아직 제출 전이에요.';return}
+      fillStd(r.items,r.lots);
+      $('stdState').textContent='제출한 기준표예요 ('+fmtTime(r.updatedAtMs)+'). 바뀐 점이 있으면 고쳐 다시 내 주세요.';
+    }).catch(function(){});
+  }
+  function stdShow(mode){
+    stdMode=mode;var sec=$('std');sec.hidden=mode==='hidden';if(mode==='hidden')return;
+    if(!stdBuilt){buildStd();stdBuilt=true}
+    sec.classList.toggle('preview',mode==='preview');$('stdErr').textContent='';$('stdOk').hidden=true;
+    if(mode==='preview'){prefillManager(true);$('stdState').textContent='업체가 계약에 동의하면 같은 링크에서 바로 이어서 작성해요. (미리보기 · 인쇄용)';var box=$('stdLots');if(box.children.length<2)box.appendChild(lotRow({type:'outdoor'}));return}
+    if(mode==='local'){$('stdState').textContent='이 화면은 저장되는 링크가 아니라 기준표를 낼 수 없어요. 담당자에게 받은 계약 링크로 열어 주세요.';$('stdBtn').disabled=true;return}
+    $('stdBtn').disabled=false;
+    $('stdState').textContent='계약 동의가 끝났어요. 이어서 아래 기준표를 작성해 제출해 주세요.';
+    loadStd();
+  }
+  $('stdBtn').addEventListener('click',function(){
+    if(stdMode!=='edit'||!contractId)return;
+    var r=collectStd(),btn=$('stdBtn');$('stdOk').hidden=true;
+    if(r.miss.length){$('stdErr').textContent='입력해 주세요: '+r.miss.join(', ');return}
+    // 서버가 아직 lots의 대수 칸을 저장하지 않아서, 대수는 문항으로도 함께 보낸다
+    var cap=(r.lots||[]).filter(function(l){return l.capacity}).map(function(l,i){return (l.name||l.address||('주차장 '+(i+1)))+' '+l.capacity+'대'}).join(', ');
+    if(cap)r.items.push({sec:'주차장',k:'lotCapacity',l:'주차장별 세울 수 있는 대수',v:cap});
+    $('stdErr').textContent='';btn.disabled=true;btn.textContent='제출 중…';
+    fetch(STD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:contractId,items:r.items,lots:r.lots})})
+      .then(function(res){return res.json().catch(function(){return {}})})
+      .then(function(j){
+        if(j&&j.ok){
+          store.set(draftKey(),'');
+          $('stdOk').textContent='제출했어요 ('+fmtTime(Date.now())+'). 바뀐 점이 생기면 이 링크에서 고쳐 다시 내 주세요.';$('stdOk').hidden=false;
+          $('stdState').textContent='제출한 기준표예요. 바뀐 점이 있으면 고쳐 다시 내 주세요.';return;
+        }
+        var e=j&&j.error;
+        $('stdErr').textContent=e==='not_agreed'?'계약 동의가 아직 확인되지 않았어요. 잠시 후 다시 눌러 주세요.'
+          :e==='too_many_submits'?'고친 횟수가 많아 더 받을 수 없어요. 담당자에게 연락해 주세요.'
+          :'제출하지 못했어요. 잠시 후 다시 눌러 주세요. (작성한 내용은 이 기기에 남아 있어요)';
+      })
+      .catch(function(){$('stdErr').textContent='제출하지 못했어요. 잠시 후 다시 눌러 주세요. (작성한 내용은 이 기기에 남아 있어요)'})
+      .finally(function(){btn.disabled=false;btn.textContent='기준표 제출'});
+  });
+
+  // 인쇄: 입력 칸은 길면 잘리므로, 인쇄 직전에 적은 값을 글자로 옮겨 찍는다(화면에서는 보이지 않음).
+  function printVals(){
+    document.querySelectorAll('.pv').forEach(function(e){e.remove()});
+    document.querySelectorAll('.has-pv').forEach(function(e){e.classList.remove('has-pv')});
+    document.querySelectorAll('input,textarea,select').forEach(function(e){
+      if(e.closest('.maker')||e.type==='checkbox'||e.type==='radio'||e.type==='hidden'||e.offsetParent===null)return;
+      var v=e.tagName==='SELECT'?(e.value?(e.options[e.selectedIndex]||{}).text||'':''):e.value;
+      var d=document.createElement('div');d.className='pv '+String(e.className||'').replace(/\bhas-pv\b/g,'');d.textContent=v||'';
+      e.classList.add('has-pv');e.after(d);
+    });
+  }
+  window.addEventListener('beforeprint',printVals);
+  try{var mq=window.matchMedia('print');(mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(function(m){if(m.matches)printVals()})}catch(e){}
+
+  var q=new URLSearchParams(location.search),id=q.get('id'),c=q.get('c');
+  if(id&&SCRIPT_URL){
+    contractId=id.toUpperCase();$('loading').hidden=false;
+    api('GET',null,'?id='+encodeURIComponent(contractId)).then(function(r){
+      if(!r.ok){$('loading').textContent='계약서를 찾을 수 없습니다. 링크를 다시 확인해 주세요.';return}
+      render(r.data,r.id);if(r.status==='동의완료')showDone(r.data);$('loading').hidden=true;
+    }).catch(function(){$('loading').textContent='계약서를 불러오지 못했습니다. 잠시 후 새로고침해 주세요.'});
+  }else if(c&&dec(c)){render(dec(c))}
+  else{$('maker').hidden=false;render(makerData(),null,'maker')}
+})();
+</script>
+</body>
+</html>
